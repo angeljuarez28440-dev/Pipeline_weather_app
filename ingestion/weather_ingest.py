@@ -50,11 +50,14 @@ def fetch_weather(latitude: float, longitude: float) -> dict:
             time.sleep(2**attempt)  # wait 2s, then 4s
 
 
-def save_raw(data: dict, city: str, raw_dir: Path = RAW_DIR) -> Path:
+def save_raw(data: dict, city: str, raw_dir: Path = RAW_DIR,suffix=None) -> Path:
     """Write the untouched API response to a timestamped JSON file."""
     raw_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    path = raw_dir / f"{city}_{timestamp}.json"
+    name = f"{city}_{timestamp}"
+    if suffix is not None:
+        name += f"_{suffix}"
+    path = raw_dir / f"{name}.json" 
     path.write_text(json.dumps(data, indent=2))
     return path
 
